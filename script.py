@@ -1,9 +1,13 @@
+START_CHAR_INDEX = 32
+CHAR_PARTITION_LENGTH = 94
+
+
 def decrypt(txt: str, n: int) -> str:
     char_list: list[str] = list()
     for char in txt:
         corresponding_char_ordinal = (
-            ord(char.lower()) - n
-        )  # doesn't wrap around the alphabet
+            ord(char) - n - START_CHAR_INDEX
+        ) % CHAR_PARTITION_LENGTH + START_CHAR_INDEX
         corresponding_char = chr(corresponding_char_ordinal)
         char_list.append(corresponding_char)
 
@@ -14,8 +18,8 @@ def encrypt(txt: str, n: int) -> str:
     char_list: list[str] = list()
     for char in txt:
         corresponding_char_ordinal = (
-            ord(char.lower()) + n
-        )  # doesn't wrap around the alphabet
+            ord(char) + n - START_CHAR_INDEX
+        ) % CHAR_PARTITION_LENGTH + START_CHAR_INDEX
         corresponding_char = chr(corresponding_char_ordinal)
         char_list.append(corresponding_char)
 
@@ -28,6 +32,7 @@ def program():
     print("Wybierz opcje: ")
     print("1. Zaszyfruj tekst")
     print("2. Odszyfruj tekst")
+
     option = input()
 
     match option.strip():
@@ -40,9 +45,20 @@ def program():
         case _:
             print("Wybrano niepoprawna opcje. Prosze wybrac ponownie")
 
+    print("\nWybierz opcje: ")
+    print("(b) Wroc do menu")
+    print("(q) Wyjdz")
+    option_2 = input()
+    match option_2.strip().lower():
+        case "b":
+            program()
+        case "q":
+            return
+
 
 def main():
     program()
 
 
-main()
+if __name__ == "__main__":
+    main()
